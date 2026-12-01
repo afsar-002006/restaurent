@@ -4,19 +4,19 @@ import { TESTIMONIALS } from '../../data/restaurantData';
 
 export default function TestimonialsSection() {
   return (
-    <section className="py-16 sm:py-24 md:py-36 bg-[var(--bg-primary)] border-b border-[var(--border-gold)] relative theme-transition">
+    <section className="py-14 sm:py-20 md:py-24 bg-[var(--bg-primary)] border-b border-[var(--border-gold)] relative theme-transition">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10">
-        
+
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-16">
-          <div className="flex items-center justify-center gap-3 mb-2.5 sm:mb-3">
+        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
+          <div className="flex items-center justify-center gap-3 mb-2">
             <div className="h-[1px] w-8 bg-[var(--accent-gold)]/40" />
             <span className="text-xs uppercase tracking-[0.25em] sm:tracking-[0.3em] text-[var(--accent-gold-text)] font-display-luxury">
               Patron Accolades
             </span>
             <div className="h-[1px] w-8 bg-[var(--accent-gold)]/40" />
           </div>
-          <h2 className="font-serif text-3xl sm:text-5xl font-normal text-[var(--text-primary)]">
+          <h2 className="font-serif text-2xl sm:text-4xl font-normal text-[var(--text-primary)]">
             Voices of Acclaim
           </h2>
         </div>

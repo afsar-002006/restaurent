@@ -14,21 +14,21 @@ export default function SignatureDishesSection() {
   const activeDish = signatureItems.find((d) => d.id === activeDishId) || signatureItems[0];
 
   return (
-    <section className="py-16 sm:py-24 md:py-36 bg-[var(--bg-primary)] border-t border-[var(--border-gold)] relative overflow-hidden theme-transition">
+    <section className="py-14 sm:py-20 md:py-24 bg-[var(--bg-primary)] border-t border-[var(--border-gold)] relative overflow-hidden theme-transition">
       {/* Background illumination */}
       <div className="absolute top-1/2 left-0 w-96 h-96 bg-[#C6A66B]/8 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-16 gap-4 sm:gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 gap-4">
           <div>
-            <div className="flex items-center gap-3 mb-2.5 sm:mb-3">
+            <div className="flex items-center gap-3 mb-2">
               <span className="text-xs uppercase tracking-[0.25em] sm:tracking-[0.3em] text-[var(--accent-gold-text)] font-display-luxury">
                 Chef's Masterpieces
               </span>
               <div className="h-[1px] w-8 bg-[var(--accent-gold)]/40" />
             </div>
-            <h2 className="font-serif text-3xl sm:text-5xl font-normal text-[var(--text-primary)] tracking-wide">
+            <h2 className="font-serif text-2xl sm:text-4xl font-normal text-[var(--text-primary)] tracking-wide">
               Signature Multi-Cuisine Dishes
             </h2>
           </div>
@@ -45,7 +45,7 @@ export default function SignatureDishesSection() {
 
         {/* Interactive Signature Showcase Split */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
-          
+
           {/* Left Column: Interactive Dish List */}
           <div className="lg:col-span-5 space-y-3">
             {signatureItems.map((dish) => {
@@ -57,11 +57,10 @@ export default function SignatureDishesSection() {
                   onClick={() => setActiveDishId(dish.id)}
                   whileHover={{ x: 4 }}
                   whileTap={{ scale: 0.99 }}
-                  className={`w-full text-left p-4 sm:p-6 min-h-[44px] rounded-sm cursor-pointer transition-all duration-300 border ${
-                    isSelected
-                      ? 'bg-[var(--bg-surface-active)] border-[var(--accent-gold)]/65 shadow-xl'
-                      : 'bg-[var(--bg-surface)]/80 border-[var(--border-faint)] hover:border-[var(--accent-gold)]/35 hover:bg-[var(--bg-surface-hover)]'
-                  }`}
+                  className={`w-full text-left p-4 sm:p-6 min-h-[44px] rounded-sm cursor-pointer transition-all duration-300 border ${isSelected
+                    ? 'bg-[var(--bg-surface-active)] border-[var(--accent-gold)]/65 shadow-xl'
+                    : 'bg-[var(--bg-surface)]/80 border-[var(--border-faint)] hover:border-[var(--accent-gold)]/35 hover:bg-[var(--bg-surface-hover)]'
+                    }`}
                 >
                   <div className="flex items-center justify-between gap-2 mb-2">
                     <div className="flex items-center gap-2 min-w-0">
@@ -75,9 +74,8 @@ export default function SignatureDishesSection() {
                     </span>
                   </div>
 
-                  <h3 className={`font-serif text-lg sm:text-xl mb-1 transition-colors ${
-                    isSelected ? 'text-[var(--text-primary)]' : 'text-[var(--text-secondary)]'
-                  }`}>
+                  <h3 className={`font-serif text-lg sm:text-xl mb-1 transition-colors ${isSelected ? 'text-[var(--text-primary)]' : 'text-[var(--text-secondary)]'
+                    }`}>
                     {dish.name}
                   </h3>
 
@@ -120,7 +118,7 @@ export default function SignatureDishesSection() {
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-surface-alt)] via-transparent to-transparent" />
-                    
+
                     <div className="absolute top-3 left-3 right-3 flex flex-wrap items-center gap-2">
                       <div className="bg-[var(--bg-primary)]/90 backdrop-blur-md px-2.5 sm:px-3 py-1 border border-[var(--border-gold)] text-[var(--accent-gold-text)] text-[10px] sm:text-[11px] tracking-wider uppercase font-mono">
                         {activeDish.categoryLabel} Signature
@@ -184,7 +182,7 @@ export default function SignatureDishesSection() {
                           <span>Spice Level: <strong className="text-[var(--text-primary)] font-normal">{activeDish.spiceLevel}</strong></span>
                         </div>
                       )}
-                      
+
                       <button
                         type="button"
                         onClick={() => navigate('/reservations')}

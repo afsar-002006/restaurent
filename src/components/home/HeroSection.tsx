@@ -25,7 +25,7 @@ export default function HeroSection() {
   return (
     <section
       ref={heroRef}
-      className="relative min-h-[100svh] flex items-center justify-center overflow-hidden bg-[var(--bg-primary)] theme-transition"
+      className="relative min-h-[92svh] sm:min-h-[95svh] flex items-center justify-center overflow-hidden bg-[var(--bg-primary)] theme-transition"
     >
       {/* Background Image with Cinematic Parallax (simplified on mobile/low-end) */}
       <motion.div
@@ -38,20 +38,18 @@ export default function HeroSection() {
           referrerPolicy="no-referrer"
           fetchPriority="high"
           decoding="async"
-          className={`w-full h-full object-cover object-center transition-all duration-700 ${
-            isLight
-              ? 'brightness-[0.95] contrast-[1.02] opacity-35'
-              : 'brightness-[0.38] contrast-[1.1]'
-          }`}
+          className={`w-full h-full object-cover object-center transition-all duration-700 ${isLight
+            ? 'brightness-[0.95] contrast-[1.02] opacity-35'
+            : 'brightness-[0.38] contrast-[1.1]'
+            }`}
         />
 
         {/* Measured scrims ensuring >= 4.5:1 WCAG contrast */}
         <div
-          className={`absolute inset-0 transition-colors duration-700 ${
-            isLight
-              ? 'bg-gradient-to-t from-[#FAF6EE] via-[#FAF6EE]/65 to-[#FAF6EE]/85'
-              : 'bg-gradient-to-t from-[#111111] via-[#111111]/50 to-[#111111]/80'
-          }`}
+          className={`absolute inset-0 transition-colors duration-700 ${isLight
+            ? 'bg-gradient-to-t from-[#FAF6EE] via-[#FAF6EE]/65 to-[#FAF6EE]/85'
+            : 'bg-gradient-to-t from-[#111111] via-[#111111]/50 to-[#111111]/80'
+            }`}
         />
         <div className="absolute inset-0 bg-radial-luxury opacity-70" />
       </motion.div>
@@ -91,26 +89,26 @@ export default function HeroSection() {
       {/* Content Container */}
       <motion.div
         style={disableParallax ? undefined : { y: textY, opacity }}
-        className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-24 pb-24 sm:py-24 text-center flex flex-col items-center sm:mt-8"
+        className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pt-20 pb-20 sm:py-20 text-center flex flex-col items-center sm:mt-6"
       >
         {/* Animated Brand Emblem & Accolade */}
         <motion.div
           initial={{ opacity: 0, y: -16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.15 }}
-          className="flex items-center justify-center gap-2.5 sm:gap-3 mb-5 sm:mb-6 max-w-full"
+          className="flex items-center justify-center gap-2.5 sm:gap-3 mb-4 sm:mb-5 max-w-full"
         >
           <div className="h-[1px] w-6 sm:w-12 bg-gradient-to-r from-transparent to-[var(--accent-gold)]/80 shrink-0" />
-          <div className="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.3em] text-[var(--accent-gold-text)] font-display-luxury whitespace-nowrap">
+          <div className="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.28em] text-[var(--accent-gold-text)] font-display-luxury whitespace-nowrap">
             <span>The Grand Pavilion</span>
             <span>·</span>
-            <span>Chennai</span>
+            <span>Teynampet, Chennai</span>
           </div>
           <div className="h-[1px] w-6 sm:w-12 bg-gradient-to-l from-transparent to-[var(--accent-gold)]/80 shrink-0" />
         </motion.div>
 
         {/* Large Editorial Headline */}
-        <h1 className="font-serif text-[2rem] sm:text-5xl md:text-7xl lg:text-8xl font-normal text-[var(--text-primary)] tracking-[0.02em] sm:tracking-[0.03em] leading-[1.12] sm:leading-[1.08] mb-5 sm:mb-6 max-w-4xl text-balance">
+        <h1 className="font-serif text-[1.9rem] sm:text-4xl md:text-6xl lg:text-7xl font-normal text-[var(--text-primary)] tracking-[0.02em] leading-[1.12] sm:leading-[1.08] mb-4 sm:mb-5 max-w-3xl text-balance">
           {RESTAURANT_INFO.tagline}
         </h1>
 
@@ -119,7 +117,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.35 }}
-          className="font-sans text-sm sm:text-base md:text-lg text-[var(--text-secondary)] max-w-2xl font-light leading-relaxed mb-8 sm:mb-10 tracking-wide text-balance"
+          className="font-sans text-sm sm:text-base text-[var(--text-secondary)] max-w-xl font-light leading-relaxed mb-7 sm:mb-8 tracking-wide text-balance"
         >
           {RESTAURANT_INFO.subheading}
         </motion.p>

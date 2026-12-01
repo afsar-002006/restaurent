@@ -64,14 +64,14 @@ export default function MenuPage() {
   const activeCategoryMeta = MENU_CATEGORIES.find((c) => c.id === selectedCategory);
 
   return (
-    <div className="bg-[var(--bg-primary)] min-h-screen text-[var(--text-primary)] pt-24 sm:pt-32 pb-20 sm:pb-24 theme-transition">
+    <div className="bg-[var(--bg-primary)] min-h-screen text-[var(--text-primary)] pt-24 sm:pt-28 pb-16 sm:pb-20 theme-transition">
       {/* Page Header */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 mb-8 sm:mb-12 text-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 mb-6 sm:mb-10 text-center">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
-          className="space-y-3.5 sm:space-y-4 max-w-3xl mx-auto"
+          className="space-y-3 max-w-2xl mx-auto"
         >
           <div className="flex items-center justify-center gap-3">
             <div className="h-[1px] w-6 sm:w-8 bg-[var(--accent-gold)]/50" />
@@ -81,12 +81,12 @@ export default function MenuPage() {
             <div className="h-[1px] w-6 sm:w-8 bg-[var(--accent-gold)]/50" />
           </div>
 
-          <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl font-normal text-[var(--text-primary)] tracking-wide">
+          <h1 className="font-serif text-3xl sm:text-5xl font-normal text-[var(--text-primary)] tracking-wide">
             The Grand Pavilion Repertoire
           </h1>
 
-          <p className="font-sans text-sm sm:text-base text-[var(--text-secondary)] font-light leading-relaxed max-w-2xl mx-auto">
-            Ten authentic culinary traditions prepared by dedicated specialty masters using single-estate spices, coastal catches, and imported treasures.
+          <p className="font-sans text-sm sm:text-base text-[var(--text-secondary)] font-light leading-relaxed max-w-xl mx-auto">
+            Ten authentic culinary traditions prepared by specialist chefs in Teynampet, Chennai.
           </p>
         </motion.div>
       </div>
@@ -126,11 +126,10 @@ export default function MenuPage() {
                 type="button"
                 key={diet.id}
                 onClick={() => setDietaryFilter(diet.id as 'all' | 'veg' | 'non-veg')}
-                className={`min-h-[44px] px-2.5 sm:px-4 py-2 text-[11px] sm:text-xs uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap cursor-pointer border ${
-                  dietaryFilter === diet.id
-                    ? 'bg-[var(--btn-gold-bg)] text-[var(--btn-gold-text)] border-[var(--btn-gold-bg)] font-semibold shadow-sm'
-                    : 'bg-[var(--bg-input-alt)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-gold)]/40'
-                }`}
+                className={`min-h-[44px] px-2.5 sm:px-4 py-2 text-[11px] sm:text-xs uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap cursor-pointer border ${dietaryFilter === diet.id
+                  ? 'bg-[var(--btn-gold-bg)] text-[var(--btn-gold-text)] border-[var(--btn-gold-bg)] font-semibold shadow-sm'
+                  : 'bg-[var(--bg-input-alt)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-gold)]/40'
+                  }`}
               >
                 {diet.isVeg !== undefined && (
                   <VegNonVegIndicator isVeg={diet.isVeg} size="sm" />
@@ -152,11 +151,10 @@ export default function MenuPage() {
                 type="button"
                 key={cat.id}
                 onClick={() => handleCategoryChange(cat.id)}
-                className={`min-h-[44px] px-4 py-2.5 text-xs uppercase tracking-[0.14em] sm:tracking-[0.16em] font-sans transition-all duration-300 relative whitespace-nowrap cursor-pointer shrink-0 ${
-                  isActive
-                    ? 'text-[var(--text-primary)] font-semibold bg-[var(--bg-surface-active)] border-b-2 border-[var(--accent-gold)]'
-                    : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]'
-                }`}
+                className={`min-h-[44px] px-4 py-2.5 text-xs uppercase tracking-[0.14em] sm:tracking-[0.16em] font-sans transition-all duration-300 relative whitespace-nowrap cursor-pointer shrink-0 ${isActive
+                  ? 'text-[var(--text-primary)] font-semibold bg-[var(--bg-surface-active)] border-b-2 border-[var(--accent-gold)]'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]'
+                  }`}
               >
                 {cat.name}
               </button>
@@ -227,7 +225,7 @@ export default function MenuPage() {
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-surface)] via-transparent to-transparent opacity-60" />
-                        
+
                         {/* Clean tags */}
                         <div className="absolute top-2.5 left-2.5 flex flex-wrap items-center gap-1.5">
                           {item.isChefsSpecial && (
@@ -252,7 +250,7 @@ export default function MenuPage() {
                           {item.categoryLabel}
                         </span>
                       </div>
-                      
+
                       <div className="font-mono text-base font-semibold text-[var(--text-primary)] tabular-nums shrink-0">
                         {item.currency}{item.price}
                       </div>

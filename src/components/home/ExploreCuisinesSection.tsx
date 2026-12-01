@@ -57,19 +57,19 @@ export default function ExploreCuisinesSection() {
   };
 
   return (
-    <section className="py-16 sm:py-24 md:py-28 bg-[var(--bg-secondary)] border-t border-[var(--border-gold)] relative overflow-hidden theme-transition">
+    <section className="py-14 sm:py-20 bg-[var(--bg-secondary)] border-t border-[var(--border-gold)] relative overflow-hidden theme-transition">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10">
-        
+
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-16 gap-4 sm:gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 gap-4">
           <div>
-            <div className="flex items-center gap-3 mb-2.5 sm:mb-3">
+            <div className="flex items-center gap-3 mb-2">
               <span className="text-xs uppercase tracking-[0.25em] sm:tracking-[0.3em] text-[var(--accent-gold-text)] font-display-luxury">
                 Culinary Spectrum
               </span>
               <div className="h-[1px] w-8 bg-[var(--accent-gold)]/40" />
             </div>
-            <h2 className="font-serif text-3xl sm:text-5xl font-normal text-[var(--text-primary)] tracking-wide">
+            <h2 className="font-serif text-2xl sm:text-4xl font-normal text-[var(--text-primary)] tracking-wide">
               Explore Our Cuisines
             </h2>
           </div>
@@ -118,7 +118,7 @@ export default function ExploreCuisinesSection() {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-surface)] via-transparent to-transparent opacity-90" />
-                
+
                 <div className="absolute top-3 left-3 max-w-[calc(100%-1.5rem)] bg-[var(--bg-primary)]/90 backdrop-blur-md px-2.5 py-1 text-[10px] sm:text-[11px] tracking-wider uppercase text-[var(--accent-gold-text)] border border-[var(--border-gold)] truncate">
                   {cuisine.heritage}
                 </div>

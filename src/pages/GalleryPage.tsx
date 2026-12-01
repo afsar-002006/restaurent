@@ -25,29 +25,29 @@ export default function GalleryPage() {
     : GALLERY_ITEMS.filter((item) => item.category === selectedCategory);
 
   return (
-    <div className="bg-[var(--bg-primary)] min-h-screen text-[var(--text-primary)] pt-24 sm:pt-32 pb-20 sm:pb-24 theme-transition">
+    <div className="bg-[var(--bg-primary)] min-h-screen text-[var(--text-primary)] pt-24 sm:pt-28 pb-16 sm:pb-20 theme-transition">
       {/* Header */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 mb-10 sm:mb-14 text-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 mb-8 sm:mb-12 text-center">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
-          className="space-y-3.5 sm:space-y-4 max-w-3xl mx-auto"
+          className="space-y-3 max-w-2xl mx-auto"
         >
           <div className="flex items-center justify-center gap-3">
             <div className="h-[1px] w-6 sm:w-8 bg-[var(--accent-gold)]/50" />
             <span className="text-xs uppercase tracking-[0.22em] sm:tracking-[0.3em] text-[var(--accent-gold-text)] font-display-luxury">
-              Visual Archive · Chennai
+              Visual Archive · Teynampet, Chennai
             </span>
             <div className="h-[1px] w-6 sm:w-8 bg-[var(--accent-gold)]/50" />
           </div>
 
-          <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl font-normal text-[var(--text-primary)] tracking-wide">
+          <h1 className="font-serif text-3xl sm:text-5xl font-normal text-[var(--text-primary)] tracking-wide">
             The Pavilion Gallery
           </h1>
 
           <p className="font-sans text-sm sm:text-base text-[var(--text-secondary)] font-light leading-relaxed max-w-xl mx-auto">
-            A photographic chronicle of our multi-cuisine gastronomy, architectural dining salons, live wok stations, and memorable patron celebrations.
+            A visual chronicle of our multi-cuisine dishes, dining salons, and celebrations.
           </p>
         </motion.div>
       </div>
@@ -62,11 +62,10 @@ export default function GalleryPage() {
                 type="button"
                 key={cat.id}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`min-h-[44px] px-4 sm:px-5 py-2 text-xs uppercase tracking-[0.16em] sm:tracking-[0.18em] font-sans transition-all duration-300 relative cursor-pointer whitespace-nowrap shrink-0 ${
-                  isActive
-                    ? 'text-[var(--text-primary)] font-semibold bg-[var(--bg-surface-active)] border-b-2 border-[var(--accent-gold)]'
-                    : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]'
-                }`}
+                className={`min-h-[44px] px-4 sm:px-5 py-2 text-xs uppercase tracking-[0.16em] sm:tracking-[0.18em] font-sans transition-all duration-300 relative cursor-pointer whitespace-nowrap shrink-0 ${isActive
+                  ? 'text-[var(--text-primary)] font-semibold bg-[var(--bg-surface-active)] border-b-2 border-[var(--accent-gold)]'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]'
+                  }`}
               >
                 {cat.label}
               </button>
@@ -112,7 +111,7 @@ export default function GalleryPage() {
                     decoding="async"
                     className="w-full h-full object-cover transform duration-700 ease-out group-hover:scale-105 filter brightness-[0.94] group-hover:brightness-100"
                   />
-                  
+
                   {/* Subtle Gradient Overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-surface)] via-transparent to-transparent opacity-75 group-hover:opacity-35 transition-opacity duration-300" />
 

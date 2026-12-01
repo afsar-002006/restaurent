@@ -3,26 +3,30 @@ import { MenuItem, MenuCategoryTab, GalleryItem, Testimonial } from '../types';
 export const RESTAURANT_INFO = {
   name: 'AURELIA',
   subname: 'The Grand Pavilion',
+  owner: {
+    name: 'Afsar Ali',
+    title: 'Owner & Proprietor'
+  },
   city: 'Chennai',
   state: 'Tamil Nadu, India',
   tagline: 'An Extraordinary Journey of Flavours',
-  subheading: 'Discover the art of exceptional dining, where diverse cuisines meet unforgettable experiences.',
+  subheading: 'Exceptional multi-cuisine dining where diverse flavours meet luxury hospitality.',
   established: '2019',
   address: {
-    line1: '72 Khader Nawaz Khan Road',
-    area: 'Nungambakkam',
+    line1: '142 Anna Salai',
+    area: 'Teynampet',
     city: 'Chennai',
     state: 'Tamil Nadu',
-    postal: '600006',
+    postal: '600018',
     country: 'India',
-    landmark: 'Adjacent to Luxury Boulevard, Nungambakkam',
-    mapUrl: 'https://maps.google.com/?q=Nungambakkam+Chennai'
+    landmark: 'Teynampet, Chennai',
+    mapUrl: 'https://maps.google.com/?q=Teynampet+Chennai'
   },
   contact: {
-    phone: '+91 44 4892 7700',
-    mobile: '+91 98402 88900',
-    whatsappNumber: '919840288900',
-    whatsappUrl: 'https://wa.me/919840288900?text=Hello%20Aurelia%20Pavilion%2C%20I%20would%20like%20to%20reserve%20a%20table.',
+    phone: '+91 76039 83557',
+    mobile: '+91 76039 83557',
+    whatsappNumber: '917603983557',
+    whatsappUrl: 'https://wa.me/917603983557?text=Hello%20Aurelia%20Pavilion%2C%20I%20would%20like%20to%20reserve%20a%20table.',
     conciergeEmail: 'reservations@aureliachennai.com',
     privateEventsEmail: 'events@aureliachennai.com'
   },
@@ -629,7 +633,7 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     id: 't-3',
-    quote: "The ambience at Nungambakkam is sheer royalty. Service is warm and unhurried, and every dish from the filter coffee cold brew to the lobster roast is impeccable.",
+    quote: "The ambience at Teynampet is sheer royalty. Service is warm and unhurried, and every dish from the filter coffee cold brew to the lobster roast is impeccable.",
     author: "Malavika Mohanan",
     designation: "Actor & Food Connoisseur",
     source: "Chennai Dining Review",

@@ -4,6 +4,7 @@ import { motion, useScroll, useTransform } from 'motion/react';
 import { Compass, HeartHandshake, Flame, ShieldCheck } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { useDeviceCapabilities } from '../hooks/useDeviceCapabilities';
+import { RESTAURANT_INFO } from '../data/restaurantData';
 
 export default function AboutPage() {
   const navigate = useNavigate();
@@ -26,36 +27,36 @@ export default function AboutPage() {
   const hospitalityPillars = [
     {
       title: 'Four Dedicated Kitchen Brigades',
-      desc: 'We never compromise with cross-cooking. Our tandoor masters, Cantonese wok chefs, Italian pizzaiolos, and South Indian spice specialists each command dedicated kitchen sections.',
+      desc: 'Tandoor masters, Cantonese wok chefs, Italian pizzaiolos, and South Indian spice specialists each command dedicated kitchen sections.',
       icon: Flame
     },
     {
       title: 'Uncompromised Terroir Sourcing',
-      desc: 'Bay of Bengal seafood landed at dawn, Pollachi organic coconuts, Tellicherry black pepper, Kashmiri saffron, and imported Italian double-zero flour.',
+      desc: 'Dawn-landed Bay of Bengal seafood, Pollachi coconuts, Tellicherry pepper, Kashmiri saffron, and imported Italian double-zero flour.',
       icon: Compass
     },
     {
       title: 'Warm Tamizh Hospitality',
-      desc: 'Inspired by the ancient hospitality ethos of Tamil Nadu — "Virunthinar Potruthal" — every guest is welcomed as royalty with personalized intuitive care.',
+      desc: 'Guided by "Virunthinar Potruthal" and owner Afsar Ali, every guest is welcomed with intuitive, attentive service.',
       icon: HeartHandshake
     },
     {
       title: 'FSSAI & Global Safety Rigor',
-      desc: 'State-of-the-art temperature-controlled storage, purified reverse-osmosis culinary water, and pristine hygiene adhering to international five-star standards.',
+      desc: 'Temperature-controlled storage, purified culinary water, and pristine hygiene adhering to five-star standards.',
       icon: ShieldCheck
     }
   ];
 
   return (
-    <div className="bg-[var(--bg-primary)] min-h-screen text-[var(--text-primary)] pt-24 sm:pt-32 pb-20 sm:pb-24 theme-transition">
-      
+    <div className="bg-[var(--bg-primary)] min-h-screen text-[var(--text-primary)] pt-24 sm:pt-28 pb-16 sm:pb-20 theme-transition">
+
       {/* 1. Header & Chronicle */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 mb-14 sm:mb-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 mb-12 sm:mb-16">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
-          className="text-center max-w-3xl mx-auto space-y-3.5 sm:space-y-4"
+          className="text-center max-w-3xl mx-auto space-y-3 max-w-2xl"
         >
           <div className="flex items-center justify-center gap-3">
             <div className="h-[1px] w-6 sm:w-8 bg-[var(--accent-gold)]/50" />
@@ -65,33 +66,33 @@ export default function AboutPage() {
             <div className="h-[1px] w-6 sm:w-8 bg-[var(--accent-gold)]/50" />
           </div>
 
-          <h1 className="font-serif text-3xl sm:text-6xl md:text-7xl font-normal text-[var(--text-primary)] tracking-wide">
+          <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl font-normal text-[var(--text-primary)] tracking-wide">
             The Story of Aurelia Pavilion
           </h1>
 
-          <p className="font-sans text-sm sm:text-base text-[var(--text-secondary)] font-light leading-relaxed max-w-2xl mx-auto">
-            A grand gastronomic monument on Khader Nawaz Khan Road, redefining what luxury multi-cuisine dining means for Chennai and the world.
+          <p className="font-sans text-sm sm:text-base text-[var(--text-secondary)] font-light leading-relaxed max-w-xl mx-auto">
+            Owned by <strong className="text-[var(--text-primary)] font-medium">{RESTAURANT_INFO.owner.name}</strong> in Teynampet, Chennai — luxury multi-cuisine dining crafted with authenticity.
           </p>
         </motion.div>
       </div>
 
       {/* 2. Restaurant Story Editorial Split */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-10 mb-16 sm:mb-28">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">
-          
-          <div className="lg:col-span-6 space-y-5 sm:space-y-6">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-10 mb-14 sm:mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
+
+          <div className="lg:col-span-6 space-y-4 sm:space-y-5">
             <span className="text-xs uppercase tracking-[0.22em] sm:tracking-[0.25em] text-[var(--accent-gold-text)] font-display-luxury block">
-              Origin · Nungambakkam, Chennai
+              Origin · Teynampet, Chennai · Owner: {RESTAURANT_INFO.owner.name}
             </span>
             <h2 className="font-serif text-2xl sm:text-4xl text-[var(--text-primary)] font-normal leading-snug">
               "We built a dining pavilion where each world cuisine is treated with reverence, not compromise."
             </h2>
-            <div className="space-y-4 text-sm sm:text-base text-[var(--text-secondary)] font-light leading-relaxed">
+            <div className="space-y-3 text-sm sm:text-base text-[var(--text-secondary)] font-light leading-relaxed">
               <p>
-                Founded in Chennai by a consortium of hospitality visionaries and veteran master chefs, Aurelia was born out of a simple observation: Chennai's cosmopolitan families cherish diversity. An evening out often finds one guest desiring authentic Chettinad pepper seafood, another longing for an Awadhi dum biryani, while the younger generation seeks wood-fired sourdough truffle pizza or Cantonese dim sum.
+                Established in Teynampet, Chennai by proprietor <strong className="text-[var(--text-primary)] font-medium">{RESTAURANT_INFO.owner.name}</strong>, Aurelia brings families and connoisseurs together over Chettinad pepper seafood, Awadhi dum biryani, wood-fired sourdough pizza, and Cantonese dim sum.
               </p>
               <p>
-                Instead of diluting flavors through a single multi-purpose kitchen, we designed Aurelia as an architectural pavilion of distinct culinary sanctuaries. Each cuisine is guided by a native master chef using authentic heirloom ovens, woks, and stone grinders.
+                Each cuisine is prepared in its own dedicated sanctuary by specialist chefs using heirloom ovens, woks, and stone grinders.
               </p>
             </div>
           </div>
@@ -114,10 +115,10 @@ export default function AboutPage() {
       </div>
 
       {/* 3. Executive Chef & Master Specialists Spotlight Section */}
-      <section className="py-16 sm:py-24 bg-[var(--bg-secondary)] border-y border-[var(--border-gold)] mb-16 sm:mb-28 theme-transition">
+      <section className="py-14 sm:py-20 bg-[var(--bg-secondary)] border-y border-[var(--border-gold)] mb-14 sm:mb-20 theme-transition">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
-            
+
             <div className="lg:col-span-5 order-2 lg:order-1">
               <div className="relative rounded-sm overflow-hidden border border-[var(--border-gold)] shadow-2xl">
                 <img
@@ -131,7 +132,7 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 order-1 lg:order-2 space-y-5 sm:space-y-6">
+            <div className="lg:col-span-7 order-1 lg:order-2 space-y-4 sm:space-y-5">
               <div className="flex items-center gap-3">
                 <span className="text-xs uppercase tracking-[0.25em] sm:tracking-[0.3em] text-[var(--accent-gold-text)] font-display-luxury">
                   Culinary Leadership
@@ -139,19 +140,16 @@ export default function AboutPage() {
                 <div className="h-[1px] w-8 bg-[var(--accent-gold)]/40" />
               </div>
 
-              <h2 className="font-serif text-3xl sm:text-5xl text-[var(--text-primary)] font-normal">
+              <h2 className="font-serif text-2xl sm:text-4xl text-[var(--text-primary)] font-normal">
                 Master Chefs of the Pavilion
               </h2>
               <p className="text-xs uppercase tracking-[0.18em] sm:tracking-[0.2em] text-[var(--accent-gold-text)] font-display-luxury">
-                A Guild of Master Craftsmen Across 4 Distinct Brigades
+                4 Distinct Brigades · Curated under Owner {RESTAURANT_INFO.owner.name}
               </p>
 
-              <div className="space-y-4 text-sm sm:text-base text-[var(--text-secondary)] font-light leading-relaxed">
+              <div className="space-y-3 text-sm sm:text-base text-[var(--text-secondary)] font-light leading-relaxed">
                 <p>
-                  Our kitchens are orchestrated by seasoned culinary veterans who have led celebrated dining establishments across Lucknow, Dubai, Naples, and Singapore before making Chennai their home.
-                </p>
-                <p>
-                  Every marinade, dashi broth, biryani dum seal, and pizza dough ferment is measured with surgical precision. Our master chefs ensure that the soul of each cuisine remains intact, creating an unforgettable sensory journey for every guest.
+                  Our kitchens are led by seasoned culinary veterans from Lucknow, Dubai, Naples, and Singapore—preserving the authentic soul of every regional and global dish.
                 </p>
               </div>
 
@@ -183,7 +181,7 @@ export default function AboutPage() {
       {/* 4. Full-width Interior Parallax Feature */}
       <div
         ref={parallaxRef}
-        className="relative min-h-[420px] py-16 sm:py-0 sm:h-[65vh] overflow-hidden flex items-center justify-center border-y border-[var(--border-gold)] mb-16 sm:mb-28 bg-[var(--bg-primary)] theme-transition"
+        className="relative min-h-[380px] py-14 sm:py-0 sm:h-[58vh] overflow-hidden flex items-center justify-center border-y border-[var(--border-gold)] mb-14 sm:mb-20 bg-[var(--bg-primary)] theme-transition"
       >
         <motion.div
           style={disableParallax ? undefined : { y: parallaxY }}
@@ -195,41 +193,39 @@ export default function AboutPage() {
             referrerPolicy="no-referrer"
             loading="lazy"
             decoding="async"
-            className={`w-full h-full object-cover transition-all duration-700 ${
-              isLight
-                ? 'brightness-[0.92] contrast-[1.02] opacity-35'
-                : 'brightness-[0.38] contrast-[1.1]'
-            }`}
+            className={`w-full h-full object-cover transition-all duration-700 ${isLight
+              ? 'brightness-[0.92] contrast-[1.02] opacity-35'
+              : 'brightness-[0.38] contrast-[1.1]'
+              }`}
           />
           <div
-            className={`absolute inset-0 transition-colors duration-700 ${
-              isLight
-                ? 'bg-gradient-to-t from-[#FAF6EE] via-[#FAF6EE]/65 to-[#FAF6EE]'
-                : 'bg-gradient-to-t from-[#111111] via-transparent to-[#111111]'
-            }`}
+            className={`absolute inset-0 transition-colors duration-700 ${isLight
+              ? 'bg-gradient-to-t from-[#FAF6EE] via-[#FAF6EE]/65 to-[#FAF6EE]'
+              : 'bg-gradient-to-t from-[#111111] via-transparent to-[#111111]'
+              }`}
           />
         </motion.div>
 
-        <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 text-center space-y-4">
+        <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 text-center space-y-3.5">
           <span className="text-xs uppercase tracking-[0.25em] sm:tracking-[0.3em] text-[var(--accent-gold-text)] font-display-luxury block">
             Architectural Majesty
           </span>
-          <h2 className="font-serif text-3xl sm:text-5xl text-[var(--text-primary)] font-normal leading-tight">
+          <h2 className="font-serif text-2xl sm:text-4xl text-[var(--text-primary)] font-normal leading-tight">
             Designed for Celebrations
           </h2>
           <p className="text-sm sm:text-base text-[var(--text-secondary)] font-light leading-relaxed max-w-xl mx-auto">
-            From intimate couple booths and business lunch chambers to family banquet halls seating thirty, our spaces reflect Chennai’s grace and global stature.
+            From intimate couple booths and business chambers to family banquet halls in Teynampet, Chennai.
           </p>
         </div>
       </div>
 
       {/* 5. Four Hospitality & Quality Pillars */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-10 mb-16 sm:mb-28">
-        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-16">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-10 mb-14 sm:mb-20">
+        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
           <span className="text-xs uppercase tracking-[0.25em] sm:tracking-[0.3em] text-[var(--accent-gold-text)] font-display-luxury block mb-2">
             The Foundations
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl text-[var(--text-primary)] font-normal">
+          <h2 className="font-serif text-2xl sm:text-4xl text-[var(--text-primary)] font-normal">
             Our Hospitality & Quality Standards
           </h2>
         </div>
@@ -246,7 +242,7 @@ export default function AboutPage() {
                 transition={{ delay: 0.08 * i, duration: 0.45 }}
                 className="p-5 sm:p-6 rounded-sm bg-[var(--bg-surface)] border border-[var(--border-faint)] hover:border-[var(--accent-gold)]/45 transition-all duration-300 shadow-lg"
               >
-                <div className="w-10 h-10 rounded-sm bg-[var(--icon-box-bg)] border border-[var(--border-gold)] flex items-center justify-center text-[var(--icon-box-text)] mb-4 sm:mb-5">
+                <div className="w-10 h-10 rounded-sm bg-[var(--icon-box-bg)] border border-[var(--border-gold)] flex items-center justify-center text-[var(--icon-box-text)] mb-4">
                   <Icon className="w-5 h-5" />
                 </div>
                 <h3 className="font-serif text-lg sm:text-xl text-[var(--text-primary)] mb-2">
@@ -263,14 +259,14 @@ export default function AboutPage() {
 
       {/* 6. Reservation CTA Banner */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-        <div className="p-6 sm:p-10 rounded-sm bg-gradient-to-b from-[var(--cta-card-from)] to-[var(--cta-card-to)] border border-[var(--border-gold)] space-y-5 sm:space-y-6 shadow-xl theme-transition">
-          <h3 className="font-serif text-2xl sm:text-4xl text-[var(--text-primary)]">
-            Experience The Grand Pavilion in Chennai
+        <div className="p-6 sm:p-9 rounded-sm bg-gradient-to-b from-[var(--cta-card-from)] to-[var(--cta-card-to)] border border-[var(--border-gold)] space-y-4 sm:space-y-5 shadow-xl theme-transition">
+          <h3 className="font-serif text-2xl sm:text-3xl text-[var(--text-primary)]">
+            Visit Aurelia · Teynampet, Chennai
           </h3>
           <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-lg mx-auto font-light leading-relaxed">
-            Located at Khader Nawaz Khan Road, Nungambakkam. Open daily for Lunch (12:00 PM – 3:30 PM) and Dinner (7:00 PM – 11:45 PM).
+            {RESTAURANT_INFO.address.line1}, {RESTAURANT_INFO.address.area}, {RESTAURANT_INFO.address.city} · Owner: {RESTAURANT_INFO.owner.name} · Tel: {RESTAURANT_INFO.contact.phone}
           </p>
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 sm:gap-4 pt-2 max-w-md sm:max-w-none mx-auto">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 sm:gap-4 pt-1 max-w-md sm:max-w-none mx-auto">
             <button
               type="button"
               onClick={() => navigate('/reservations')}

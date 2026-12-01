@@ -77,14 +77,14 @@ export default function ReservationsPage() {
   };
 
   return (
-    <div className="bg-[var(--bg-primary)] min-h-screen text-[var(--text-primary)] pt-24 sm:pt-32 pb-20 sm:pb-24 theme-transition">
+    <div className="bg-[var(--bg-primary)] min-h-screen text-[var(--text-primary)] pt-24 sm:pt-28 pb-16 sm:pb-20 theme-transition">
       {/* Header */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 mb-10 sm:mb-16 text-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 mb-8 sm:mb-12 text-center">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
-          className="space-y-3.5 sm:space-y-4 max-w-3xl mx-auto"
+          className="space-y-3 max-w-2xl mx-auto"
         >
           <div className="flex items-center justify-center gap-3">
             <div className="h-[1px] w-6 sm:w-8 bg-[var(--accent-gold)]/50" />
@@ -94,12 +94,12 @@ export default function ReservationsPage() {
             <div className="h-[1px] w-6 sm:w-8 bg-[var(--accent-gold)]/50" />
           </div>
 
-          <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl font-normal text-[var(--text-primary)] tracking-wide">
+          <h1 className="font-serif text-3xl sm:text-5xl font-normal text-[var(--text-primary)] tracking-wide">
             Reserve Your Pavilion Table
           </h1>
 
           <p className="font-sans text-sm sm:text-base text-[var(--text-secondary)] font-light leading-relaxed max-w-xl mx-auto">
-            Book an unforgettable multi-cuisine celebration at Khader Nawaz Khan Road, Nungambakkam. Tables are confirmed by our concierge brigade.
+            {RESTAURANT_INFO.address.line1}, {RESTAURANT_INFO.address.area}, Chennai · Owner: {RESTAURANT_INFO.owner.name}
           </p>
         </motion.div>
       </div>
@@ -109,7 +109,7 @@ export default function ReservationsPage() {
           {!confirmedBooking ? (
             /* Booking Form & Contact Split */
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12">
-              
+
               {/* Left Column: Interactive Reservation Form */}
               <div className="lg:col-span-8">
                 <form
@@ -134,11 +134,10 @@ export default function ReservationsPage() {
                               key={num}
                               type="button"
                               onClick={() => setFormData({ ...formData, guests: num })}
-                              className={`min-h-[44px] py-2.5 text-xs font-mono tabular-nums border transition-colors cursor-pointer ${
-                                formData.guests === num
-                                  ? 'bg-[var(--btn-gold-bg)] text-[var(--btn-gold-text)] border-[var(--btn-gold-bg)] font-bold'
-                                  : 'bg-[var(--bg-input)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-gold)]/50'
-                              }`}
+                              className={`min-h-[44px] py-2.5 text-xs font-mono tabular-nums border transition-colors cursor-pointer ${formData.guests === num
+                                ? 'bg-[var(--btn-gold-bg)] text-[var(--btn-gold-text)] border-[var(--btn-gold-bg)] font-bold'
+                                : 'bg-[var(--bg-input)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-gold)]/50'
+                                }`}
                             >
                               {num}
                             </button>
@@ -188,11 +187,10 @@ export default function ReservationsPage() {
                             key={slot}
                             type="button"
                             onClick={() => setFormData({ ...formData, timeSlot: slot })}
-                            className={`min-h-[44px] py-2 px-2 text-xs font-mono border transition-colors cursor-pointer whitespace-nowrap ${
-                              formData.timeSlot === slot
-                                ? 'bg-[var(--btn-gold-bg)] text-[var(--btn-gold-text)] border-[var(--btn-gold-bg)] font-bold shadow-md'
-                                : 'bg-[var(--bg-input)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-gold)]/40'
-                            }`}
+                            className={`min-h-[44px] py-2 px-2 text-xs font-mono border transition-colors cursor-pointer whitespace-nowrap ${formData.timeSlot === slot
+                              ? 'bg-[var(--btn-gold-bg)] text-[var(--btn-gold-text)] border-[var(--btn-gold-bg)] font-bold shadow-md'
+                              : 'bg-[var(--bg-input)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-gold)]/40'
+                              }`}
                           >
                             {slot}
                           </button>
@@ -208,11 +206,10 @@ export default function ReservationsPage() {
                             key={slot}
                             type="button"
                             onClick={() => setFormData({ ...formData, timeSlot: slot })}
-                            className={`min-h-[44px] py-2 px-2 text-xs font-mono border transition-colors cursor-pointer whitespace-nowrap ${
-                              formData.timeSlot === slot
-                                ? 'bg-[var(--btn-gold-bg)] text-[var(--btn-gold-text)] border-[var(--btn-gold-bg)] font-bold shadow-md'
-                                : 'bg-[var(--bg-input)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-gold)]/40'
-                            }`}
+                            className={`min-h-[44px] py-2 px-2 text-xs font-mono border transition-colors cursor-pointer whitespace-nowrap ${formData.timeSlot === slot
+                              ? 'bg-[var(--btn-gold-bg)] text-[var(--btn-gold-text)] border-[var(--btn-gold-bg)] font-bold shadow-md'
+                              : 'bg-[var(--bg-input)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-gold)]/40'
+                              }`}
                           >
                             {slot}
                           </button>
@@ -235,11 +232,10 @@ export default function ReservationsPage() {
                             type="button"
                             key={opt.id}
                             onClick={() => setFormData({ ...formData, seatingArea: opt.id })}
-                            className={`w-full text-left p-4 rounded-xs border cursor-pointer transition-all ${
-                              isSelected
-                                ? 'bg-[var(--bg-surface-active)] border-[var(--accent-gold)] shadow-lg'
-                                : 'bg-[var(--bg-input)] border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/40'
-                            }`}
+                            className={`w-full text-left p-4 rounded-xs border cursor-pointer transition-all ${isSelected
+                              ? 'bg-[var(--bg-surface-active)] border-[var(--accent-gold)] shadow-lg'
+                              : 'bg-[var(--bg-input)] border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/40'
+                              }`}
                           >
                             <div className="flex items-center justify-between gap-2 mb-1">
                               <h4 className="font-serif text-base text-[var(--text-primary)]">
@@ -299,7 +295,7 @@ export default function ReservationsPage() {
                             id="patron-phone"
                             type="tel"
                             required
-                            placeholder="98402 12345"
+                            placeholder="76039 83557"
                             value={formData.phone}
                             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                             className="w-full min-h-[44px] py-2.5 px-3 bg-[var(--bg-input)] border border-[var(--border-subtle)] text-base sm:text-xs text-[var(--text-primary)] placeholder:text-[var(--text-placeholder)] focus:border-[var(--accent-gold)] focus:outline-none"
@@ -389,7 +385,7 @@ export default function ReservationsPage() {
 
               {/* Right Column: WhatsApp Direct, Google Maps & Venue Dossier */}
               <div className="lg:col-span-4 space-y-5 sm:space-y-6">
-                
+
                 {/* Instant WhatsApp Enquiry Card */}
                 <div className="p-6 sm:p-8 rounded-sm bg-[var(--bg-surface)] border border-[var(--border-gold)] space-y-4 shadow-xl theme-transition">
                   <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[var(--accent-gold-text)] font-display-luxury">
@@ -407,24 +403,23 @@ export default function ReservationsPage() {
                     rel="noopener noreferrer"
                     className="w-full min-h-[48px] py-3 px-4 bg-[#25D366] text-[#0B0C0E] text-xs font-semibold tracking-wider uppercase flex items-center justify-center gap-2 hover:bg-[#20ba5a] transition-colors"
                   >
-                    <MessageSquare className="w-4 h-4 shrink-0" /> Open WhatsApp (+91 98402 88900)
+                    <MessageSquare className="w-4 h-4 shrink-0" /> Open WhatsApp ({RESTAURANT_INFO.contact.phone})
                   </a>
                 </div>
 
                 {/* Google Maps Location Preview Card */}
                 <div className="p-6 sm:p-8 rounded-sm bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-4 text-xs sm:text-sm shadow-lg theme-transition">
                   <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[var(--accent-gold-text)] font-display-luxury">
-                    <MapPin className="w-4 h-4" /> Chennai Location
+                    <MapPin className="w-4 h-4" /> Teynampet, Chennai
                   </div>
 
                   {/* Interactive Map Visual */}
                   <div className="relative aspect-[16/9] w-full rounded-xs overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-input)]">
                     <iframe
-                      title="Aurelia Chennai Location"
-                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.6387063628404!2d80.24479907577508!3d13.058641987265147!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a526644fcfbb82b%3A0xbcfc493922d05776!2sKhader%20Nawaz%20Khan%20Rd%2C%20Nungambakkam%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
-                      className={`w-full h-full border-0 filter transition-all ${
-                        isLight ? 'grayscale contrast-105 opacity-95' : 'grayscale contrast-125 opacity-85'
-                      }`}
+                      title="Aurelia Teynampet Chennai Location"
+                      src="https://maps.google.com/maps?q=Teynampet,Chennai&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                      className={`w-full h-full border-0 filter transition-all ${isLight ? 'grayscale contrast-105 opacity-95' : 'grayscale contrast-125 opacity-85'
+                        }`}
                       loading="lazy"
                     />
                     <div className="absolute inset-0 pointer-events-none border border-[var(--border-gold)]" />
@@ -433,7 +428,7 @@ export default function ReservationsPage() {
                   <div className="pt-2">
                     <p className="text-[var(--text-primary)] font-semibold">{RESTAURANT_INFO.address.line1}</p>
                     <p className="text-[var(--text-muted)]">{RESTAURANT_INFO.address.area}, {RESTAURANT_INFO.address.city} – {RESTAURANT_INFO.address.postal}</p>
-                    <p className="text-xs text-[var(--accent-gold-text)] mt-1">{RESTAURANT_INFO.valet}</p>
+                    <p className="text-xs text-[var(--accent-gold-text)] mt-1">Owner: {RESTAURANT_INFO.owner.name}</p>
                   </div>
 
                   <a
@@ -542,7 +537,7 @@ export default function ReservationsPage() {
               {/* WhatsApp instant acknowledgement button */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 sm:gap-4 pt-2">
                 <a
-                  href={`https://wa.me/919840288900?text=Hello%20Aurelia%20Concierge%2C%20my%20booking%20reference%20is%20${confirmedBooking.bookingReference}%20for%20${confirmedBooking.date}%20at%20${confirmedBooking.timeSlot}.%20Kindly%20confirm%20my%20table.`}
+                  href={`https://wa.me/${RESTAURANT_INFO.contact.whatsappNumber}?text=Hello%20Aurelia%20Concierge%2C%20my%20booking%20reference%20is%20${confirmedBooking.bookingReference}%20for%20${confirmedBooking.date}%20at%20${confirmedBooking.timeSlot}.%20Kindly%20confirm%20my%20table.`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full sm:w-auto min-h-[48px] px-6 py-3.5 bg-[#25D366] text-[#0B0C0E] text-xs uppercase tracking-wider font-semibold flex items-center justify-center gap-2 hover:bg-[#20ba5a] transition-colors"

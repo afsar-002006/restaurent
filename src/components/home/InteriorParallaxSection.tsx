@@ -21,7 +21,7 @@ export default function InteriorParallaxSection() {
   return (
     <section
       ref={containerRef}
-      className="relative min-h-[480px] py-20 sm:py-0 sm:h-[75vh] md:h-[80vh] overflow-hidden flex items-center justify-center border-y border-[var(--border-gold)] bg-[var(--bg-primary)] theme-transition"
+      className="relative min-h-[420px] py-16 sm:py-0 sm:h-[62vh] md:h-[68vh] overflow-hidden flex items-center justify-center border-y border-[var(--border-gold)] bg-[var(--bg-primary)] theme-transition"
     >
       {/* Parallax Background (static on mobile/low-end for 60fps scroll) */}
       <motion.div
@@ -34,18 +34,16 @@ export default function InteriorParallaxSection() {
           referrerPolicy="no-referrer"
           loading="lazy"
           decoding="async"
-          className={`w-full h-full object-cover transition-all duration-700 ${
-            isLight
-              ? 'brightness-[0.92] contrast-[1.02] opacity-35'
-              : 'brightness-[0.38] contrast-[1.1]'
-          }`}
+          className={`w-full h-full object-cover transition-all duration-700 ${isLight
+            ? 'brightness-[0.92] contrast-[1.02] opacity-35'
+            : 'brightness-[0.38] contrast-[1.1]'
+            }`}
         />
         <div
-          className={`absolute inset-0 transition-colors duration-700 ${
-            isLight
-              ? 'bg-gradient-to-t from-[#FAF6EE] via-[#FAF6EE]/70 to-[#FAF6EE]'
-              : 'bg-gradient-to-t from-[#111111] via-[#111111]/40 to-[#111111]'
-          }`}
+          className={`absolute inset-0 transition-colors duration-700 ${isLight
+            ? 'bg-gradient-to-t from-[#FAF6EE] via-[#FAF6EE]/70 to-[#FAF6EE]'
+            : 'bg-gradient-to-t from-[#111111] via-[#111111]/40 to-[#111111]'
+            }`}
         />
       </motion.div>
 
@@ -59,15 +57,15 @@ export default function InteriorParallaxSection() {
           className="space-y-5 sm:space-y-6"
         >
           <span className="text-xs uppercase tracking-[0.22em] sm:tracking-[0.3em] text-[var(--accent-gold-text)] font-display-luxury block">
-            The Dining Architecture · Nungambakkam
+            The Dining Architecture · Teynampet, Chennai
           </span>
 
-          <h2 className="font-serif text-3xl sm:text-5xl md:text-6xl text-[var(--text-primary)] font-normal leading-tight text-balance">
+          <h2 className="font-serif text-2xl sm:text-4xl md:text-5xl text-[var(--text-primary)] font-normal leading-tight text-balance">
             A grand sanctuary of celebratory dining in Chennai.
           </h2>
 
-          <p className="font-sans text-sm sm:text-base text-[var(--text-secondary)] max-w-xl mx-auto font-light leading-relaxed">
-            Double-height hand-carved ceilings, bespoke champagne gold chandeliers, and private velvet booths designed for magnificent family feasts and corporate banquets.
+          <p className="font-sans text-sm sm:text-base text-[var(--text-secondary)] max-w-lg mx-auto font-light leading-relaxed">
+            Double-height ceilings, champagne gold chandeliers, and private velvet booths crafted for memorable family feasts and corporate gatherings.
           </p>
 
           <div className="pt-3 sm:pt-4 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 max-w-md sm:max-w-none mx-auto">
