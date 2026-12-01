@@ -1,0 +1,6 @@
+{
+  "name": "AURELIA — Atelier Gastronomique",
+  "description": "An intimate three-Michelin-starred fine dining sanctuary celebrating culinary alchemy, seasonal harvests, and rare vintages in midnight luxury.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

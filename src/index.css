@@ -1,0 +1,257 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-midnight: #111111;
+    --color-gold: #C6A66B;
+    --color-gold-light: #E0C798;
+    --color-gold-dark: #9E7D43;
+    --color-ivory: #F5F0E8;
+    --color-brown: #38251C;
+    --color-surface: #181818;
+    --color-surface-hover: #222222;
+
+    --bg-primary: #111111;
+    --bg-secondary: #151515;
+    --bg-surface: #161616;
+    --bg-surface-alt: #181818;
+    --bg-surface-hover: #1C1C1C;
+    --bg-surface-active: #222222;
+    --bg-input: #1F1F1F;
+    --bg-input-alt: #121212;
+    --bg-input-addon: #262626;
+    --bg-footer: #0D0D0D;
+    --bg-accent-brown: #38251C;
+    --icon-box-bg: #38251C;
+    --icon-box-text: #C6A66B;
+
+    --text-primary: #F5F0E8;
+    --text-primary-alt: #FAF6F0;
+    --text-secondary: #D8D2C6;
+    --text-muted: #A8A296;
+    --text-subtle: #8E887E;
+    --text-faint: #7A756B;
+    --text-placeholder: #6E6A63;
+    --text-mono-muted: #C5BFB5;
+
+    --accent-gold: #C6A66B;
+    --accent-gold-light: #E0C798;
+    --accent-gold-dark: #9E7D43;
+    --accent-gold-bright: #D4AF37;
+    --accent-gold-text: #C6A66B;
+
+    --btn-gold-bg: #C6A66B;
+    --btn-gold-hover: #E0C798;
+    --btn-gold-text: #111111;
+    --btn-brown-bg: #38251C;
+    --btn-brown-text: #F5F0E8;
+
+    --border-subtle: rgba(255, 255, 255, 0.09);
+    --border-faint: rgba(255, 255, 255, 0.05);
+    --border-gold: rgba(198, 166, 107, 0.25);
+
+    --scrollbar-track: #111111;
+    --scrollbar-thumb: #2A2A2A;
+    --banner-from: #111111;
+    --banner-via: #1A1A1A;
+    --banner-to: #0E0E0E;
+    --cta-card-from: #181818;
+    --cta-card-to: #121212;
+    --lightbox-bg: rgba(11, 12, 14, 0.95);
+    --modal-backdrop: rgba(0, 0, 0, 0.85);
+  }
+
+  :root[data-theme="light"] {
+    --color-midnight: #FAF6EE;
+    --color-gold: #A6823F;
+    --color-gold-light: #C6A66B;
+    --color-gold-dark: #7D5E26;
+    --color-ivory: #1C1712;
+    --color-brown: #38251C;
+    --color-surface: #FFFFFF;
+    --color-surface-hover: #F5EFE3;
+
+    --bg-primary: #FAF6EE;
+    --bg-secondary: #F3ECE0;
+    --bg-surface: #FFFFFF;
+    --bg-surface-alt: #FCF9F2;
+    --bg-surface-hover: #F5EFE3;
+    --bg-surface-active: #ECE2D0;
+    --bg-input: #F7F2E8;
+    --bg-input-alt: #FAF6EE;
+    --bg-input-addon: #EAE0CE;
+    --bg-footer: #EFE7D8;
+    --bg-accent-brown: #38251C;
+    --icon-box-bg: #F1E7D6;
+    --icon-box-text: #8F6D2E;
+
+    --text-primary: #1C1712;
+    --text-primary-alt: #1C1712;
+    --text-secondary: #463D33;
+    --text-muted: #665B4F;
+    --text-subtle: #786C5E;
+    --text-faint: #8A7D6F;
+    --text-placeholder: #9A8E80;
+    --text-mono-muted: #5A5045;
+
+    --accent-gold: #A6823F;
+    --accent-gold-light: #C6A66B;
+    --accent-gold-dark: #7D5E26;
+    --accent-gold-bright: #B89242;
+    --accent-gold-text: #8F6D2E;
+
+    --btn-gold-bg: #C6A66B;
+    --btn-gold-hover: #D4B57B;
+    --btn-gold-text: #1A140E;
+    --btn-brown-bg: #38251C;
+    --btn-brown-text: #FAF6EE;
+
+    --border-subtle: rgba(56, 37, 28, 0.12);
+    --border-faint: rgba(56, 37, 28, 0.08);
+    --border-gold: rgba(166, 130, 63, 0.32);
+
+    --scrollbar-track: #F3ECE0;
+    --scrollbar-thumb: #D4C7B2;
+    --banner-from: #FAF6EE;
+    --banner-via: #F1E9DA;
+    --banner-to: #E9DEC9;
+    --cta-card-from: #FFFFFF;
+    --cta-card-to: #F5EFE3;
+    --lightbox-bg: rgba(250, 246, 238, 0.96);
+    --modal-backdrop: rgba(28, 23, 18, 0.55);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: rgba(198, 166, 107, 0.18);
+    transition: background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1), color 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    .theme-transition,
+    body {
+      transition: none !important;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-serif,
+  .font-serif-luxury {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  .font-display-luxury {
+    font-family: 'Cinzel', serif;
+  }
+
+  .font-body {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+/* Smooth theme transition helper for surfaces */
+.theme-transition {
+  transition:
+    background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Lenis Smooth Scroll Recommended Rules */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Custom Scrollbar for Luxury Midnight & Ivory Aesthetics */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-gold);
+}
+
+/* Champagne Gold Shimmer & Text Clip */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #FFF1D6 0%, #C6A66B 50%, #8E6830 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+:root[data-theme="light"] .text-gold-gradient {
+  background: linear-gradient(135deg, #B58F46 0%, #8B6929 55%, #5C4315 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-ivory-gradient {
+  background: linear-gradient(180deg, #FFFFFF 0%, #D8D2C6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+:root[data-theme="light"] .text-ivory-gradient {
+  background: linear-gradient(180deg, #1C1712 0%, #4E4337 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Hairline borders */
+.border-gold-subtle {
+  border-color: var(--border-gold);
+}
+
+.bg-radial-luxury {
+  background: radial-gradient(circle at 50% 0%, rgba(198, 166, 107, 0.08) 0%, transparent 70%);
+}
+
+:root[data-theme="light"] .bg-radial-luxury {
+  background: radial-gradient(circle at 50% 0%, rgba(184, 146, 66, 0.14) 0%, transparent 70%);
+}
+
+.bg-subtle-noise {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+:root[data-theme="light"] .bg-subtle-noise {
+  background-image: radial-gradient(rgba(56, 37, 28, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
