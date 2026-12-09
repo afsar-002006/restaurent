@@ -10,6 +10,105 @@ export type CuisineCategory =
   | 'desserts'
   | 'beverages';
 
+export type CulturalCuisineId =
+  | 'south_indian'
+  | 'kerala'
+  | 'north_indian'
+  | 'andhra'
+  | 'chinese'
+  | 'japanese'
+  | 'italian'
+  | 'middle_eastern';
+
+export type OrderMenuCategory =
+  | 'Traditional Meals'
+  | 'Biryani'
+  | 'Starters'
+  | 'Chicken Specials'
+  | 'Seafood'
+  | 'Vegetarian'
+  | 'Desserts'
+  | 'Beverages';
+
+export type PlacementRole =
+  | 'main_meals'
+  | 'biryani'
+  | 'starter'
+  | 'side_poriyal'
+  | 'appalam'
+  | 'payasam'
+  | 'dessert'
+  | 'beverage';
+
+export type DishSizeTier = 'lg' | 'md' | 'sm';
+
+export interface CulturalDish {
+  id: string;
+  name: string;
+  regionalName?: string;
+  cuisine: CulturalCuisineId;
+  menuCategory: OrderMenuCategory;
+  description: string;
+  price: number;
+  currency: string;
+  image: string;
+  isVeg: boolean;
+  spiceLevel?: 'Mild' | 'Medium' | 'Fiery';
+  placementRole: PlacementRole;
+  sizeTier: DishSizeTier;
+  vesselLabel?: string;
+}
+
+export interface ServingPosition {
+  x: number; // Percentage 0..100
+  y: number; // Percentage 0..100
+  widthPct: number; // Responsive width % of serving canvas
+  rotation: number; // Subtle natural angle in degrees
+  zIndex: number;
+  zoneLabel: string;
+}
+
+export interface PlacedDishSelection {
+  id: string; // Unique dish ID
+  name: string;
+  regionalName?: string;
+  image: string;
+  price: number;
+  quantity: number;
+  servingPosition: ServingPosition;
+  cuisine: CulturalCuisineId;
+  menuCategory: OrderMenuCategory;
+  placementRole: PlacementRole;
+  sizeTier: DishSizeTier;
+  surfaceId: string;
+  isVeg: boolean;
+  vesselLabel?: string;
+}
+
+export interface ServingSurface {
+  id: string;
+  label: string;
+  cuisine: CulturalCuisineId;
+  items: PlacedDishSelection[];
+}
+
+export interface CulturalOrderSubmission {
+  orderReference: string;
+  cuisine: CulturalCuisineId;
+  cuisineLabel: string;
+  customerName: string;
+  phone: string;
+  diningMode: 'Dine-In' | 'Takeaway' | 'Delivery';
+  tableOrAddress: string;
+  specialNotes: string;
+  items: PlacedDishSelection[];
+  surfaceCount: number;
+  subtotal: number;
+  gst: number;
+  total: number;
+  createdAt: string;
+}
+
 export interface MenuItem {
   id: string;
   name: string;

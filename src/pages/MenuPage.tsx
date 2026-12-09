@@ -88,6 +88,16 @@ export default function MenuPage() {
           <p className="font-sans text-sm sm:text-base text-[var(--text-secondary)] font-light leading-relaxed max-w-xl mx-auto">
             Ten authentic culinary traditions prepared by specialist chefs in Teynampet, Chennai.
           </p>
+
+          <div className="pt-2 flex justify-center">
+            <button
+              type="button"
+              onClick={() => navigate('/order')}
+              className="min-h-[44px] px-6 py-2.5 bg-[var(--btn-gold-bg)] text-[var(--btn-gold-text)] hover:bg-[var(--btn-gold-hover)] text-xs font-sans font-semibold tracking-[0.18em] uppercase transition-all cursor-pointer"
+            >
+              Build Your Banana Leaf &amp; Thali Feast
+            </button>
+          </div>
         </motion.div>
       </div>
 

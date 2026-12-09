@@ -44,6 +44,7 @@ export default function Navbar() {
 
   const navLinks = [
     { label: 'Home', path: '/' },
+    { label: 'Build Feast', path: '/order' },
     { label: 'Menu', path: '/menu' },
     { label: 'About Us', path: '/about' },
     { label: 'Gallery', path: '/gallery' },
@@ -76,8 +77,8 @@ export default function Navbar() {
             </span>
           </Link>
 
-          {/* Zone 2: Clean 5 Nav Links */}
-          <nav className="hidden lg:flex items-center gap-8 text-xs font-sans tracking-[0.18em] uppercase text-[var(--text-secondary)]">
+          {/* Zone 2: Clean 6 Nav Links */}
+          <nav className="hidden lg:flex items-center gap-6 xl:gap-8 text-xs font-sans tracking-[0.16em] xl:tracking-[0.18em] uppercase text-[var(--text-secondary)]">
             {navLinks.map((link) => {
               const isActive = location.pathname === link.path;
               return (

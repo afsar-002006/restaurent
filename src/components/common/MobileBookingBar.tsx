@@ -7,12 +7,12 @@ export default function MobileBookingBar() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  // Hide on the reservations page so it never covers the booking form or submit CTA
-  const isReservationsPage = location.pathname === '/reservations';
+  // Hide on reservations or cultural order page (which has its own sticky order bar)
+  const hideBar = location.pathname === '/reservations' || location.pathname === '/order' || location.pathname === '/feast';
 
   return (
     <AnimatePresence>
-      {!isReservationsPage && (
+      {!hideBar && (
         <motion.div
           initial={{ y: 80, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}

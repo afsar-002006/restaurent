@@ -74,14 +74,23 @@ export default function ExploreCuisinesSection() {
             </h2>
           </div>
 
-          <button
-            type="button"
-            onClick={() => navigate('/menu')}
-            className="group inline-flex items-center gap-2 min-h-[44px] self-start md:self-auto text-xs tracking-[0.2em] uppercase text-[var(--accent-gold-text)] hover:text-[var(--accent-gold)] transition-colors cursor-pointer"
-          >
-            <span>View All 10 Cuisines</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
-          </button>
+          <div className="flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              onClick={() => navigate('/order')}
+              className="min-h-[44px] px-5 py-2 bg-[var(--btn-gold-bg)] text-[var(--btn-gold-text)] hover:bg-[var(--btn-gold-hover)] text-xs font-semibold tracking-[0.18em] uppercase transition-colors cursor-pointer"
+            >
+              Build Cultural Feast
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/menu')}
+              className="group inline-flex items-center gap-2 min-h-[44px] text-xs tracking-[0.2em] uppercase text-[var(--accent-gold-text)] hover:text-[var(--accent-gold)] transition-colors cursor-pointer"
+            >
+              <span>View All 10 Cuisines</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
+            </button>
+          </div>
         </div>
 
         {/* 6 Featured Cuisines Grid */}

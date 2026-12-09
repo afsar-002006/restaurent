@@ -10,6 +10,7 @@ import Footer from './components/common/Footer';
 import MobileBookingBar from './components/common/MobileBookingBar';
 import HomePage from './pages/HomePage';
 import MenuPage from './pages/MenuPage';
+import CulturalOrderPage from './pages/CulturalOrderPage';
 import AboutPage from './pages/AboutPage';
 import GalleryPage from './pages/GalleryPage';
 import ReservationsPage from './pages/ReservationsPage';
@@ -30,6 +31,8 @@ function AnimatedRoutes() {
         <Routes location={location}>
           <Route path="/" element={<HomePage />} />
           <Route path="/menu" element={<MenuPage />} />
+          <Route path="/order" element={<CulturalOrderPage />} />
+          <Route path="/feast" element={<CulturalOrderPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/gallery" element={<GalleryPage />} />
           <Route path="/reservations" element={<ReservationsPage />} />

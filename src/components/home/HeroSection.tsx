@@ -122,25 +122,33 @@ export default function HeroSection() {
           {RESTAURANT_INFO.subheading}
         </motion.p>
 
-        {/* Action CTAs: Explore Menu & Reserve a Table */}
+        {/* Action CTAs: Build Cultural Feast, Explore Menu & Reserve a Table */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.5 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-6 w-full sm:w-auto max-w-md sm:max-w-none"
+          className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-5 w-full sm:w-auto max-w-md sm:max-w-none"
         >
           <motion.button
             whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('/menu')}
+            onClick={() => navigate('/order')}
             className="w-full sm:w-auto min-h-[48px] px-6 sm:px-8 py-3.5 bg-[var(--btn-gold-bg)] text-[var(--btn-gold-text)] hover:bg-[var(--btn-gold-hover)] text-xs font-sans font-semibold tracking-[0.18em] sm:tracking-[0.2em] uppercase transition-all duration-300 hover:shadow-[0_0_25px_rgba(198,166,107,0.5)] cursor-pointer inline-flex items-center justify-center"
           >
-            Explore Multi-Cuisine Menu
+            Build Cultural Feast
+          </motion.button>
+
+          <motion.button
+            whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('/menu')}
+            className="w-full sm:w-auto min-h-[48px] px-6 sm:px-7 py-3.5 bg-[var(--bg-surface)]/80 border border-[var(--accent-gold)]/45 text-[var(--text-primary)] hover:bg-[#C6A66B]/15 hover:border-[var(--accent-gold)] text-xs font-sans font-medium tracking-[0.18em] uppercase transition-all duration-300 cursor-pointer inline-flex items-center justify-center"
+          >
+            Explore Menu
           </motion.button>
 
           <motion.button
             whileTap={{ scale: 0.98 }}
             onClick={() => navigate('/reservations')}
-            className="w-full sm:w-auto min-h-[48px] px-6 sm:px-8 py-3.5 bg-transparent border border-[var(--accent-gold)]/60 text-[var(--text-primary)] hover:bg-[#C6A66B]/15 hover:border-[var(--accent-gold)] text-xs font-sans font-medium tracking-[0.18em] sm:tracking-[0.2em] uppercase transition-all duration-300 cursor-pointer inline-flex items-center justify-center"
+            className="w-full sm:w-auto min-h-[48px] px-6 sm:px-7 py-3.5 bg-transparent border border-[var(--accent-gold)]/60 text-[var(--text-primary)] hover:bg-[#C6A66B]/15 hover:border-[var(--accent-gold)] text-xs font-sans font-medium tracking-[0.18em] sm:tracking-[0.2em] uppercase transition-all duration-300 cursor-pointer inline-flex items-center justify-center"
           >
             Reserve a Table
           </motion.button>
